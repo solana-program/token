@@ -1,8 +1,8 @@
 import { SYSTEM_PROGRAM_ADDRESS } from '@solana-program/system';
 import { Account, generateKeyPairSigner, none, some } from '@solana/kit';
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
 
-import { fetchMint, Mint, TOKEN_PROGRAM_ADDRESS } from '../src';
+import { fetchMint, getCreateMintInstructionPlan, Mint, TOKEN_PROGRAM_ADDRESS } from '../src';
 import { createTestClient } from './_setup';
 
 it('creates and initializes a new mint account', async () => {
@@ -107,4 +107,23 @@ it('accepts address wrappers for the mint and freeze authorities', async () => {
             freezeAuthority: some(freezeAuthority.address),
         },
     });
+});
+
+it('accepts bigint mint funding without requesting the default minimum balance', async () => {
+    const [payer, mint] = await Promise.all([generateKeyPairSigner(), generateKeyPairSigner()]);
+    const getMinimumBalance = vi.fn(async () => 1_461_600n);
+
+    const plan = await getCreateMintInstructionPlan(
+        { getMinimumBalance },
+        {
+            payer,
+            newMint: mint,
+            decimals: 2,
+            mintAuthority: payer.address,
+            mintAccountLamports: 1_500_000n,
+        },
+    );
+
+    expect(plan).toBeDefined();
+    expect(getMinimumBalance).not.toHaveBeenCalled();
 });
