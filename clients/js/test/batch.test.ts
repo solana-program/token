@@ -26,6 +26,10 @@ import {
 } from '../src';
 import { createTestClient } from './_setup';
 
+it('rejects an empty batch before encoding', () => {
+    expect(() => getBatchInstruction([])).toThrow('Batch instructions must contain at least one instruction.');
+});
+
 it('batches multiple token instructions together', async () => {
     // Given a local validator client with some generated keypairs.
     const client = await createTestClient();
