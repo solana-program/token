@@ -64,3 +64,23 @@ export function parseBatchInstruction<TProgram extends string>(
 
     return { ...rawBatchInstruction, instructions };
 }
+
+/** Instruction-level sizes only; these do not include transaction overhead or account deduplication. */
+export function getBatchInstructionSizing<TProgramAddress extends Address = typeof TOKEN_PROGRAM_ADDRESS>(
+    instructions: BatchableInstruction<TProgramAddress>[],
+    config?: { programAddress?: TProgramAddress | { readonly address: TProgramAddress } },
+) {
+    if (instructions.length === 0) {
+        return { entries: [], totalDataBytes: 0, totalAccountMetas: 0, empty: true };
+    }
+    const batch = getBatchInstruction(instructions, config);
+    return {
+        entries: instructions.map(instruction => ({
+            dataBytes: instruction.data?.length ?? 0,
+            accountMetas: instruction.accounts?.length ?? 0,
+        })),
+        totalDataBytes: batch.data?.length ?? 0,
+        totalAccountMetas: batch.accounts?.length ?? 0,
+        empty: false,
+    };
+}
