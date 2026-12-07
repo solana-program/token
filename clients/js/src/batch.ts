@@ -26,6 +26,10 @@ export function getBatchInstruction<TProgramAddress extends Address = typeof TOK
     instructions: BatchableInstruction<TProgramAddress>[],
     config?: { programAddress?: TProgramAddress | { readonly address: TProgramAddress } },
 ): BatchInstruction<TProgramAddress, AccountMeta<string>[]> {
+    if (instructions.length === 0) {
+        throw new Error('Batch instructions must contain at least one instruction.');
+    }
+
     const programAddressInput = config?.programAddress ?? TOKEN_PROGRAM_ADDRESS;
     const programAddress = typeof programAddressInput === 'string' ? programAddressInput : programAddressInput.address;
     const hasNestedBatchInstruction = instructions.some(
