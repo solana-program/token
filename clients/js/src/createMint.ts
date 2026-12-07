@@ -26,7 +26,7 @@ export type CreateMintInstructionPlanInput = {
      * Optional override for the amount of Lamports to fund the mint account with.
      * @default enough to make the account rent-exempt (currently 1,461,600 Lamports)
      *  */
-    mintAccountLamports?: number;
+    mintAccountLamports?: number | bigint;
 };
 
 export type CreateMintInstructionPlanConfig = {
