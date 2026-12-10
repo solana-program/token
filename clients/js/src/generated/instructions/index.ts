@@ -15,6 +15,7 @@ export * from './burnChecked';
 export * from './closeAccount';
 export * from './createAssociatedToken';
 export * from './createAssociatedTokenIdempotent';
+export * from './createAssociatedTokenWithArgs';
 export * from './freezeAccount';
 export * from './getAccountDataSize';
 export * from './initializeAccount';
