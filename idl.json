@@ -3643,7 +3643,18 @@
               "isOptional": true,
               "docs": [
                 "Optional token program for the nested mint, if different from the owner mint's token program. Required when the wallet is a multisig."
-              ]
+              ],
+              "defaultValue": {
+                "kind": "conditionalValueNode",
+                "condition": {
+                  "kind": "resolverValueNode",
+                  "name": "hasRecoverNestedMultiSigners"
+                },
+                "ifTrue": {
+                  "kind": "accountValueNode",
+                  "name": "tokenProgram"
+                }
+              }
             }
           ],
           "arguments": [
@@ -3859,7 +3870,16 @@
                 "endian": "le"
               },
               "docs": ["Optional ATA PDA bump seed hint (`0` for no hint)."],
-              "defaultValue": { "kind": "numberValueNode", "number": 0 },
+              "defaultValue": {
+                "kind": "resolverValueNode",
+                "name": "resolveAssociatedTokenBump",
+                "dependsOn": [
+                  {
+                    "kind": "accountValueNode",
+                    "name": "ata"
+                  }
+                ]
+              },
               "defaultValueStrategy": "optional"
             },
             {

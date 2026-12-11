@@ -1,32 +1,6 @@
-import { accountValueNode, conditionalValueNode, resolverValueNode, updateInstructionsVisitor } from 'codama';
-
-export function updateAssociatedTokenResolvers() {
-    return updateInstructionsVisitor({
-        'associatedToken.createAssociatedTokenWithArgs': {
-            arguments: {
-                bump: {
-                    defaultValue: resolverValueNode('resolveAssociatedTokenBump', {
-                        dependsOn: [accountValueNode('ata')],
-                    }),
-                },
-            },
-        },
-        'associatedToken.recoverNestedAssociatedToken': {
-            accounts: {
-                nestedTokenProgram: {
-                    defaultValue: conditionalValueNode({
-                        condition: resolverValueNode('hasRecoverNestedMultiSigners'),
-                        ifTrue: accountValueNode('tokenProgram'),
-                    }),
-                },
-            },
-        },
-    });
-}
-
 export default {
     idl: 'idl.json',
-    before: [{ from: './codama.mjs#updateAssociatedTokenResolvers' }],
+    before: [],
     scripts: {
         js: {
             from: '@codama/renderers-js',
