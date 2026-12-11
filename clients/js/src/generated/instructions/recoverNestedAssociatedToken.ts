@@ -39,7 +39,7 @@ import {
     type ResolvedInstructionAccount,
     type ResolvedInstructionAccountMeta,
 } from '@solana/kit/program-client-core';
-import { hasRecoverNestedMultiSigners } from '../../associatedTokenResolvers';
+import { hasRecoverNestedMultiSigners } from '../../hooked';
 import { findAssociatedTokenPda } from '../pdas';
 import { ASSOCIATED_TOKEN_PROGRAM_ADDRESS } from '../programs';
 

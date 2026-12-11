@@ -40,7 +40,7 @@ import {
     type ResolvedInstructionAccount,
     type ResolvedInstructionAccountMeta,
 } from '@solana/kit/program-client-core';
-import { resolveAssociatedTokenBump } from '../../associatedTokenResolvers';
+import { resolveAssociatedTokenBump } from '../../hooked';
 import { findAssociatedTokenPda } from '../pdas';
 import { ASSOCIATED_TOKEN_PROGRAM_ADDRESS } from '../programs';
 import { getCreateModeDecoder, getCreateModeEncoder, type CreateMode, type CreateModeArgs } from '../types';

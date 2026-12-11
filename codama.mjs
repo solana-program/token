@@ -9,12 +9,6 @@ export default {
                 {
                     kitImportStrategy: 'rootOnly',
                     syncPackageJson: true,
-                    linkOverrides: {
-                        resolvers: {
-                            hasRecoverNestedMultiSigners: '../../associatedTokenResolvers',
-                            resolveAssociatedTokenBump: '../../associatedTokenResolvers',
-                        },
-                    },
                     prettierOptions: {
                         arrowParens: 'avoid',
                         printWidth: 120,
