@@ -27,7 +27,9 @@ export const TOKEN_2022_PROGRAM_ADDRESS = address('TokenzQdBNbLqP5VEhdkAS6EPFLC1
 
 const TOKEN_BINARY_PATH = path.resolve(__dirname, '..', '..', '..', 'target', 'deploy', 'pinocchio_token_program.so');
 
-// Built from `solana-program/associated-token-account` @ 078749f8b93e as p-ATA is not in litesvm yet
+// Built from `solana-program/associated-token-account` @ 078749f8b93e via
+// `make build-sbf-pinocchio-program` (`cargo-build-sbf 4.6.0`, `platform-tools v1.58`).
+// TODO: Drop this fixture and use LiteSVM's builtin once p-ATA ships in LiteSVM.
 const ASSOCIATED_TOKEN_BINARY_PATH = path.resolve(
     __dirname,
     'fixtures',
