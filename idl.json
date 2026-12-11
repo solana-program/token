@@ -3826,8 +3826,15 @@
               "isOptional": true,
               "docs": ["Optional rent sysvar."],
               "defaultValue": {
-                "kind": "publicKeyValueNode",
-                "publicKey": "SysvarRent111111111111111111111111111111111"
+                "kind": "conditionalValueNode",
+                "condition": {
+                  "kind": "argumentValueNode",
+                  "name": "omitRentSysvar"
+                },
+                "ifFalse": {
+                  "kind": "publicKeyValueNode",
+                  "publicKey": "SysvarRent111111111111111111111111111111111"
+                }
               }
             }
           ],
@@ -3896,6 +3903,25 @@
               },
               "docs": ["Optional Token-2022 account data length hint (`0` for no hint)."],
               "defaultValue": { "kind": "numberValueNode", "number": 0 },
+              "defaultValueStrategy": "optional"
+            }
+          ],
+          "extraArguments": [
+            {
+              "kind": "instructionArgumentNode",
+              "name": "omitRentSysvar",
+              "type": {
+                "kind": "booleanTypeNode",
+                "size": {
+                  "kind": "numberTypeNode",
+                  "format": "u8",
+                  "endian": "le"
+                }
+              },
+              "docs": [
+                "Omits the optional rent sysvar account so the program uses the `Rent::get()` syscall instead (saves one account key in the transaction at a small compute cost). Ignored if `rentSysvar` is provided explicitly."
+              ],
+              "defaultValue": { "kind": "booleanValueNode", "boolean": false },
               "defaultValueStrategy": "optional"
             }
           ],
