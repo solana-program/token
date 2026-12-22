@@ -35,9 +35,20 @@ export type TokenPluginInstructions = Omit<GeneratedTokenPluginInstructions, 'ba
         instructions: Parameters<typeof getBatchInstruction>[0],
         config?: Parameters<typeof getBatchInstruction>[1],
     ) => ReturnType<typeof getBatchInstruction> & SelfPlanAndSendFunctions;
-    /** Create a new token mint. */
+    /**
+     * Create a new token mint.
+     *
+     * When `newMint` is omitted, the mint address is derived from the payer and a random seed.
+     *
+     * @example
+     * ```ts
+     * const createMint = client.token.instructions.createMint({ decimals: 6, mintAuthority });
+     * await createMint.sendTransaction();
+     * const { mint } = await createMint;
+     * ```
+     */
     createMint: (
-        input: MakeOptional<CreateMintInstructionPlanInput, 'payer'>,
+        input: MakeOptional<CreateMintInstructionPlanInput, 'payer' | 'newMint'>,
         config?: CreateMintInstructionPlanConfig,
     ) => ReturnType<typeof getCreateMintInstructionPlan> & SelfPlanAndSendFunctions;
     /** Mint tokens to an owner's ATA (created if needed). */
