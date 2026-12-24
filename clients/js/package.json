@@ -1,6 +1,6 @@
 {
     "name": "@solana-program/token",
-    "version": "0.17.0",
+    "version": "0.19.0",
     "description": "JavaScript client for the Token program",
     "homepage": "https://github.com/solana-program/token#readme",
     "bugs": {
@@ -44,14 +44,15 @@
         "prepublishOnly": "pnpm build"
     },
     "dependencies": {
-        "@solana-program/system": "^0.15.0"
+        "@solana-program/system": "^0.16.0"
     },
     "devDependencies": {
         "@solana-config/oxc": "^0.1.1",
-        "@solana/kit": "^8.3.0",
-        "@solana/kit-plugin-litesvm": "^0.18.0",
-        "@solana/kit-plugin-signer": "^0.18.0",
+        "@solana/kit": "^8.6.0",
+        "@solana/kit-plugin-litesvm": "^0.23.0",
+        "@solana/kit-plugin-signer": "^0.23.0",
         "@types/node": "^24",
+        "litesvm": "^1.6.4",
         "oxfmt": "^0.55.0",
         "oxlint": "^1.70.0",
         "oxlint-tsgolint": "^0.23.0",
@@ -62,7 +63,7 @@
         "vitest": "^4.0.15"
     },
     "peerDependencies": {
-        "@solana/kit": "^8.3.0"
+        "@solana/kit": "^8.5.0"
     },
     "devEngines": {
         "runtime": {
