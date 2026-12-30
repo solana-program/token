@@ -141,6 +141,32 @@ it('rejects a missing associated token account when allowMissingAssociatedTokenA
     });
 });
 
+it('treats an associated token account address that only holds SOL as missing', async () => {
+    // Given a funded recipient whose associated token account address received SOL before it was created.
+    const client = await createTestClient();
+    const [mint, recipient] = await Promise.all([createTestMint(client), createFundedAddress(client)]);
+    const destination = await findAta(recipient, mint);
+    await client.airdrop(destination, lamports(1_000_000_000n));
+
+    // Then it is a valid destination, and the associated token account can still be created.
+    await expect(
+        assertValidTokenTransferDestination(client.rpc, { mint, destination, recipient }),
+    ).resolves.toBeUndefined();
+    await createAta(client, recipient, mint);
+
+    // And the address for another mint is rejected as missing when missing accounts are disallowed.
+    const otherMint = await createTestMint(client);
+    const otherDestination = await findAta(recipient, otherMint);
+    await client.airdrop(otherDestination, lamports(1_000_000_000n));
+    await expect(
+        assertValidTokenTransferDestination(
+            client.rpc,
+            { mint: otherMint, destination: otherDestination, recipient },
+            { allowMissingAssociatedTokenAccount: false },
+        ),
+    ).rejects.toMatchObject({ details: { reason: 'missing-token-account' } });
+});
+
 it('accepts an existing associated token account when allowMissingAssociatedTokenAccount is false', async () => {
     // Given a funded recipient with an associated token account for the mint.
     const client = await createTestClient();
