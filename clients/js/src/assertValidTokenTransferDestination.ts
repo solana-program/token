@@ -148,8 +148,9 @@ function isTokenAccountData(data: ReadonlyUint8Array, tokenProgram: Address): bo
  *   `allowOffCurve` is `false`.
  * - `'ata-mismatch'`: `destination` is not the recipient's associated token account for `mint`. Skipped
  *   when `allowNonAssociatedTokenAccount` is set.
- * - `'missing-token-account'`: `destination` has no account on-chain. Skipped for an associated token
- *   account unless `allowMissingAssociatedTokenAccount` is `false`.
+ * - `'missing-token-account'`: `destination` has no account on-chain, or it is an associated token account
+ *   address that only holds SOL. Skipped for an associated token account unless
+ *   `allowMissingAssociatedTokenAccount` is `false`.
  * - `'not-token-account'`: a non-associated `destination` is not an initialized token account.
  * - `'mint-mismatch'`: a non-associated `destination` holds a different mint.
  * - `'token-owner-mismatch'`: the destination exists but is not owned by `recipient`, e.g. an associated
@@ -220,11 +221,18 @@ export async function assertValidTokenTransferDestination(
         );
     }
 
-    if (!destinationAccount.exists) {
+    // Anyone can send SOL to an associated token account address before the account is created. The
+    // Associated Token program still creates it, so it counts as missing.
+    const isPrefundedAssociatedTokenAccount =
+        isAssociatedTokenAccount &&
+        destinationAccount.exists &&
+        destinationAccount.programAddress === SYSTEM_PROGRAM_ADDRESS &&
+        destinationAccount.data.length === 0;
+    if (!destinationAccount.exists || isPrefundedAssociatedTokenAccount) {
         if (isAssociatedTokenAccount && allowMissingAssociatedTokenAccount) return;
         throw new InvalidTokenTransferDestinationError(
             isAssociatedTokenAccount
-                ? `Refusing to transfer tokens to ${destination}: the associated token account has no account on-chain yet. To create it as part of the transfer, pass { allowMissingAssociatedTokenAccount: true }.`
+                ? `Refusing to transfer tokens to ${destination}: the associated token account has not been created yet. To create it as part of the transfer, pass { allowMissingAssociatedTokenAccount: true }.`
                 : `Refusing to transfer tokens to ${destination}: it has no account on-chain, and only an associated token account can be created as part of the transfer.`,
             destination,
             recipient,
